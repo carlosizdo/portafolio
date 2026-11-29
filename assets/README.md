@@ -11,4 +11,4 @@ Deja aquí las imágenes con estos nombres exactos y la web las usará sola, sin
 
 Mientras una captura no exista, la tarjeta muestra el degradado con el icono de siempre.
 
-El CV descargable va en la raíz del repositorio como `cv.pdf` (versión pública, sin teléfono).
+Los CV descargables van en la raíz del repositorio: `cv.pdf` (español) y `cv-en.pdf` (inglés), versiones públicas sin teléfono.
