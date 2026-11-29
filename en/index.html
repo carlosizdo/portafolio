@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Before painting: enable animations only when JS runs and apply the theme without a flash */
+    (function () {
+      var root = document.documentElement;
+      root.className = root.className.replace(/\bno-js\b/, "js");
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      root.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <title>Carlos Izquierdo Gil · Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Carlos Izquierdo Gil, a Full Stack developer working with Python, Django REST Framework, PostgreSQL and Go.">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://carlosizdo.github.io/portafolio/en/">
+  <link rel="alternate" hreflang="es" href="https://carlosizdo.github.io/portafolio/">
+  <link rel="alternate" hreflang="en" href="https://carlosizdo.github.io/portafolio/en/">
+  <link rel="alternate" hreflang="x-default" href="https://carlosizdo.github.io/portafolio/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:url" content="https://carlosizdo.github.io/portafolio/en/">
+  <meta property="og:title" content="Carlos Izquierdo Gil · Full Stack Developer">
+  <meta property="og:description" content="Full Stack developer working with Python, Django REST Framework, PostgreSQL and Go. Projects, experience and contact.">
+  <meta property="og:image" content="https://carlosizdo.github.io/portafolio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Carlos Izquierdo Gil, Full Stack developer">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#inicio" class="nav__logo"><span>C</span>I<b>.</b></a>
+      <nav class="nav__menu" aria-label="Main">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#sobre-mi">About</a></li>
+          <li><a href="#experiencia">Experience</a></li>
+          <li><a href="#proyectos">Projects</a></li>
+          <li><a href="#contacto" class="nav__cta">Let's talk</a></li>
+        </ul>
+      </nav>
+      <a class="lang-switch" href="../" hreflang="es" lang="es" aria-label="Leer en español">ES</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+      </button>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+      <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="badge"><span class="badge__dot"></span>Full Stack Developer at ASD</p>
+          <h1>
+            <span class="hero__hello">Hi, I'm</span>
+            <span class="gradient-text">Carlos Izquierdo</span>
+          </h1>
+          <p class="hero__role">
+            Full Stack developer who builds
+            <span class="hero__typed"><span class="typed" id="typed" data-words='["REST APIs", "web platforms", "Go services", "solid databases", "Android apps"]'>REST APIs</span><span class="caret" aria-hidden="true"></span></span>
+          </p>
+          <p class="hero__text">
+            Python · Django REST Framework · PostgreSQL · Go. Multimedia Engineering graduate from
+            the University of Valencia, based in Valencia, Spain.
+          </p>
+          <div class="hero__actions">
+            <a href="#proyectos" class="btn btn--primary magnetic">See projects <span aria-hidden="true">→</span></a>
+            <a href="#contacto" class="btn btn--ghost magnetic">Get in touch</a>
+            <a href="../cv.pdf" class="btn btn--ghost magnetic" download="CV-Carlos-Izquierdo-Gil.pdf" hreflang="es">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+              Download CV (PDF, Spanish)
+            </a>
+          </div>
+          <ul class="stats">
+            <li><strong data-count="3">3</strong><span>years in software</span></li>
+            <li><strong data-count="7">7</strong><span>languages</span></li>
+            <li><strong data-count="3" data-suffix="+">3+</strong><span>side projects</span></li>
+          </ul>
+        </div>
+
+        <div class="code-window tilt" aria-label="Profile summary written as code">
+          <div class="code-window__bar">
+            <span></span><span></span><span></span>
+            <p>carlos.py</p>
+          </div>
+<pre class="code"><code><span class="k">class</span> <span class="c">Developer</span>:
+    name     = <span class="s">"Carlos Izquierdo Gil"</span>
+    role     = <span class="s">"Full Stack"</span>
+    location = <span class="s">"Valencia, ES"</span>
+    stack    = [<span class="s">"Python"</span>, <span class="s">"Django"</span>,
+                <span class="s">"DRF"</span>, <span class="s">"PostgreSQL"</span>, <span class="s">"Go"</span>]
+
+    <span class="k">def</span> <span class="f">now</span>(self):
+        <span class="k">return</span> <span class="s">"APIs @ ASD Smart Audit"</span>
+
+    <span class="k">def</span> <span class="f">superpower</span>(self):
+        <span class="k">return</span> <span class="s">"debug → fix → ship"</span> <span class="cm"># 🚀</span></code></pre>
+        </div>
+      </div>
+
+      <a href="#sobre-mi" class="scroll-hint" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Technologies">
+      <div class="marquee__track">
+        <span>Python</span><span>Django</span><span>Django REST Framework</span><span>PostgreSQL</span><span>Go</span><span>JavaScript</span><span>FastAPI</span><span>Docker</span><span>Kotlin</span><span>Android</span><span>AWS S3</span><span>Git</span><span>MySQL</span><span>MongoDB</span>
+        <span aria-hidden="true">Python</span><span aria-hidden="true">Django</span><span aria-hidden="true">Django REST Framework</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">Go</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">Android</span><span aria-hidden="true">AWS S3</span><span aria-hidden="true">Git</span><span aria-hidden="true">MySQL</span><span aria-hidden="true">MongoDB</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="sobre-mi" class="section container">
+      <p class="section__kicker reveal">01 — About</p>
+      <h2 class="reveal">From the bug in production<br>to the <span class="gradient-text">shipped feature</span>.</h2>
+      <div class="about">
+        <div class="about__text reveal">
+          <p>
+            I started in software by solving other people's problems. For two years I was a software
+            support engineer at <strong>F1 Connecting</strong>: I talked to customers, reproduced their
+            issues and kept digging until I found the root cause. That's where I learned that behind
+            every ticket there's someone just trying to get their work done.
+          </p>
+          <p>
+            Today I'm a Full Stack developer at <strong>ASD Smart Audit Solutions</strong>. I build APIs
+            with <strong>Python, Django and Django REST Framework</strong>, design databases in
+            <strong>PostgreSQL</strong>, contribute to backend services in <strong>Go</strong> and take
+            features from end to end, from the data model to the interface.
+          </p>
+          <p>
+            I use AI agents every day to move faster, but I review every line: quality is still on me.
+          </p>
+        </div>
+
+        <div class="skills reveal">
+          <div class="skills__group">
+            <p class="skills__label">Daily use</p>
+            <div class="bento">
+              <div class="bento__item bento__item--wide spotlight">
+                <h3>Backend</h3>
+                <p>Python · Django · Django REST Framework · Go</p>
+              </div>
+              <div class="bento__item spotlight">
+                <h3>Data</h3>
+                <p>PostgreSQL · SQL</p>
+              </div>
+              <div class="bento__item spotlight">
+                <h3>Frontend</h3>
+                <p>JavaScript · HTML5 · CSS3</p>
+              </div>
+            </div>
+          </div>
+          <div class="skills__group">
+            <p class="skills__label">Also worked with</p>
+            <div class="bento">
+              <div class="bento__item spotlight">
+                <h3>Mobile</h3>
+                <p>Android · Kotlin · Room · Coroutines</p>
+              </div>
+              <div class="bento__item spotlight">
+                <h3>Tools</h3>
+                <p>Git · Docker · AWS S3 · FastAPI · MySQL · MongoDB</p>
+              </div>
+              <div class="bento__item bento__item--wide spotlight">
+                <h3>Languages</h3>
+                <p>Spanish and Valencian (native) · English B2</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOW -->
+    <section id="ahora" class="section section--tight container">
+      <div class="now reveal">
+        <p class="section__kicker">02 — Now</p>
+        <ul class="now__list">
+          <li>Building <strong>backend services in Go</strong> alongside my day-to-day work in Django.</li>
+          <li>Bringing <strong>AI agents</strong> into my workflow without losing control of the code.</li>
+          <li>Working on my <strong>next side projects</strong> to publish on GitHub.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experiencia" class="section container">
+      <p class="section__kicker reveal">03 — Experience</p>
+      <h2 class="reveal">Where I've been <span class="gradient-text">building</span>.</h2>
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <div class="timeline__card spotlight">
+            <div class="timeline__head">
+              <h3>Full Stack Developer</h3>
+              <span class="pill pill--live">Jan 2026 – present</span>
+            </div>
+            <p class="timeline__company">ASD Smart Audit Solutions · Barcelona (hybrid)</p>
+            <ul>
+              <li>REST APIs with Python and Django REST Framework for audit platforms.</li>
+              <li>Backend services in Go and PostgreSQL databases (models and migrations).</li>
+              <li>End-to-end features and fixing production issues.</li>
+              <li>Scrum, code reviews and Git as a team.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <div class="timeline__card spotlight">
+            <div class="timeline__head">
+              <h3>Software Support Engineer</h3>
+              <span class="pill">May 2023 – May 2025</span>
+            </div>
+            <p class="timeline__company">F1 Connecting S.L. · Valencia (hybrid)</p>
+            <ul>
+              <li>Technical support and incident resolution for applications in production.</li>
+              <li>Debugging and root-cause analysis of recurring errors.</li>
+              <li>Bridge between customers and the development team.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <div class="timeline__card spotlight">
+            <div class="timeline__head">
+              <h3>BSc in Multimedia Engineering</h3>
+              <span class="pill">2020 – 2025</span>
+            </div>
+            <p class="timeline__company">University of Valencia</p>
+            <p class="timeline__note">
+              Final-year project: <a href="#proyecto-tfg">sports center activity manager built with Django <span aria-hidden="true">↓</span></a>
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="proyectos" class="section container">
+      <p class="section__kicker reveal">04 — Projects</p>
+      <h2 class="reveal">Things I've <span class="gradient-text">brought to life</span>.</h2>
+      <div class="projects">
+        <!-- To use a real screenshot: drop the image in assets/ and it shows up automatically (see assets/README.md) -->
+        <article class="project reveal tilt spotlight" id="proyecto-tfg" style="--hue1:#7c5cff;--hue2:#22d3ee;--shot:url('../assets/tfg.webp')">
+          <div class="project__cover">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 32h44M32 10c8 7 8 37 0 44M32 10c-8 7-8 37 0 44" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            <span class="project__num">01</span>
+          </div>
+          <div class="project__body">
+            <p class="project__meta">Final-year project · 2025</p>
+            <h3>Sports center manager</h3>
+            <dl class="case">
+              <div><dt>Problem</dt><dd>Managing a sports center's members, activities and sign-ups without loose spreadsheets or manual work.</dd></div>
+              <div><dt>Key decision</dt><dd>Django, with its ORM and admin panel, to bring everything together in a single web app.</dd></div>
+              <div><dt>Outcome</dt><dd>A complete platform presented as my final-year project, with a video demo.</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Stack"><li>Django</li><li>Python</li><li>HTML</li><li>CSS</li></ul>
+            <a class="project__link" href="https://youtu.be/jzID-QqDc48" target="_blank" rel="noopener">Watch demo <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal tilt spotlight" id="proyecto-securepass" style="--hue1:#f43f5e;--hue2:#f59e0b;--shot:url('../assets/securepass.webp')">
+          <div class="project__cover">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="28" width="36" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 28v-7a10 10 0 0 1 20 0v7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="41" r="3.5" fill="currentColor"/></svg>
+            <span class="project__num">02</span>
+          </div>
+          <div class="project__body">
+            <p class="project__meta">Password manager · 2025</p>
+            <h3>SecurePass</h3>
+            <dl class="case">
+              <div><dt>Problem</dt><dd>Keeping the credentials for all your accounts in one place, behind well-protected access.</dd></div>
+              <div><dt>Key decision</dt><dd>Two-step verification with a code sent by email before signing in, plus password recovery by email.</dd></div>
+              <div><dt>Lesson learned</dt><dd>Moving secrets out of the code into environment variables and making the app ready to deploy with Gunicorn and WhiteNoise.</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Stack"><li>Django</li><li>SQLite</li><li>2FA</li><li>SMTP</li></ul>
+            <a class="project__link" href="https://github.com/carlosizdo/PasswordManager" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal tilt spotlight" id="proyecto-campings" style="--hue1:#10b981;--hue2:#84cc16;--shot:url('../assets/campings.webp')">
+          <div class="project__cover">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 32 14l24 38Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M32 14v38M26 52l6-12 6 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+            <span class="project__num">03</span>
+          </div>
+          <div class="project__body">
+            <p class="project__meta">Android app · 2025</p>
+            <h3>Campings CV</h3>
+            <dl class="case">
+              <div><dt>Problem</dt><dd>Browsing the campsites of the Valencian Community from your phone, with official, up-to-date data.</dd></div>
+              <div><dt>Key decision</dt><dd>Consuming the Valencian Government's open data API with OkHttp and coroutines, and storing favorites in Room.</dd></div>
+              <div><dt>Lesson learned</dt><dd>Designing for network failures: if the API doesn't respond, the app loads a local copy instead of crashing.</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Stack"><li>Kotlin</li><li>Room</li><li>OkHttp</li><li>Coroutines</li></ul>
+            <a class="project__link" href="https://github.com/carlosizdo/Camping" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto" class="section container">
+      <div class="contact reveal">
+        <div class="contact__glow" aria-hidden="true"></div>
+        <p class="section__kicker">05 — Contact</p>
+        <h2>Shall we build something<br><span class="gradient-text">together</span>?</h2>
+        <p>Whether it's a project, a job offer or you just want to talk code, drop me a line.</p>
+        <button class="email-copy magnetic" id="email-copy" data-email="carlosizdo27@gmail.com" data-copy="Copy" data-copied="Copied!">
+          <span class="email-copy__text">carlosizdo27@gmail.com</span>
+          <span class="email-copy__hint" id="email-hint">Copy</span>
+        </button>
+        <div class="socials">
+          <a href="mailto:carlosizdo27@gmail.com" class="btn btn--primary magnetic">Send email</a>
+          <a href="https://www.linkedin.com/in/carlosizquierdogil" target="_blank" rel="noopener" class="btn btn--ghost magnetic">LinkedIn ↗</a>
+          <a href="https://github.com/carlosizdo" target="_blank" rel="noopener" class="btn btn--ghost magnetic">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year">2026</span> Carlos Izquierdo Gil</p>
+    <p>Handmade with HTML, CSS and JS</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

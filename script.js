@@ -19,7 +19,7 @@ const navToggle = document.getElementById("nav-toggle");
 const setMenu = (open) => {
   nav.classList.toggle("is-open", open);
   navToggle.setAttribute("aria-expanded", String(open));
-  navToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  navToggle.setAttribute("aria-label", open ? navToggle.dataset.labelClose : navToggle.dataset.labelOpen);
 };
 navToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
 document.querySelectorAll("#nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
@@ -43,8 +43,9 @@ onScroll();
 
 /* ---------- Texto que se escribe solo ---------- */
 const typed = document.getElementById("typed");
-const words = ["APIs REST", "plataformas web", "servicios en Go", "bases de datos sólidas", "apps Android"];
-if (!reduceMotion) {
+// Las frases están en el HTML (data-words) para que cada idioma tenga las suyas
+const words = JSON.parse(typed.dataset.words || "[]");
+if (!reduceMotion && words.length) {
   let w = 0, i = words[0].length, deleting = true;
   const tick = () => {
     const word = words[w];
@@ -138,11 +139,11 @@ const hint = document.getElementById("email-hint");
 copyBtn.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(copyBtn.dataset.email);
-    hint.textContent = "¡Copiado!";
+    hint.textContent = copyBtn.dataset.copied;
   } catch (_) {
     location.href = `mailto:${copyBtn.dataset.email}`;
   }
-  setTimeout(() => (hint.textContent = "Copiar"), 1800);
+  setTimeout(() => (hint.textContent = copyBtn.dataset.copy), 1800);
 });
 
 /* ---------- Red de partículas en el hero ---------- */
