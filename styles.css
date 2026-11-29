@@ -110,6 +110,13 @@ body:hover .cursor-glow { opacity: 1; }
 }
 .theme-toggle:hover { transform: rotate(-30deg); }
 .nav__toggle { display: none; }
+.lang-switch {
+  display: grid; place-items: center; height: 38px; padding: 0 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  font-family: var(--font-mono); font-size: .8rem; font-weight: 500; letter-spacing: .04em;
+  transition: border-color .2s;
+}
+.lang-switch:hover { border-color: var(--accent-2); }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -389,7 +396,7 @@ body:hover .cursor-glow { opacity: 1; }
   .js .nav__links a { display: block; padding: 14px 4px; font-size: 1rem; color: var(--text); border-bottom: 1px solid var(--border); }
   .js .nav__links a::after { display: none; }
   .js .nav__links .nav__cta { margin-top: 14px; text-align: center; padding: 12px; }
-  .nav .theme-toggle { margin-left: auto; }
+  .nav .lang-switch { margin-left: auto; }
   .no-js .nav__inner { flex-wrap: wrap; height: auto; padding-block: 12px; }
   .no-js .nav__links { gap: 14px; flex-wrap: wrap; }
   .hero { padding-top: 100px; }
